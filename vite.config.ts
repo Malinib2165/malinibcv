@@ -31,7 +31,6 @@ export default defineConfig(() => {
           if (fs.existsSync(indexHtml)) {
             fs.copyFileSync(indexHtml, path.join(distDir, '404.html'));
           }
-
           if (!process.env.GITHUB_ACTIONS && fs.existsSync(distDir)) {
             const docsDir = path.resolve(__dirname, 'docs');
             fs.rmSync(docsDir, {recursive: true, force: true});
